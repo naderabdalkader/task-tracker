@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><h1 id="hidden">Task Tracker</h1></header>
+    <main id="main">
+      <button type="button" id="start-btn">Your Tasks</button>
+
+      <p id="message" class="message hidden" role="status" aria-live="polite"></p>
+
+      <section id="list" class="hidden" aria-label="Task list">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>status</th>
+                <th>created at</th>
+                <th>updated at</th>
+              </tr>
+            </thead>
+            <tbody id="task-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <form id="add-form" class="task-form hidden">
+        <h2>Add Task</h2>
+        <label>
+          Task name
+          <input type="text" name="name" placeholder="e.g. Buy milk" required maxlength="200" />
+        </label>
+        <label>
+          Status
+          <select name="status">
+            <option value="todo" selected>todo</option>
+            <option value="in-progress">in-progress</option>
+            <option value="done">done</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Add Task</button>
+          <button type="button" class="cancel-btn" data-cancel>Cancel</button>
+        </div>
+      </form>
+
+      <form id="update-form" class="task-form hidden">
+        <h2>Update Task</h2>
+        <label>
+          Task id
+          <input type="number" name="id" min="1" step="1" placeholder="e.g. 1" required />
+        </label>
+        <label>
+          New name <span class="hint">(leave empty to keep the current name)</span>
+          <input type="text" name="name" placeholder="New task name" maxlength="200" />
+        </label>
+        <label>
+          New status
+          <select name="status">
+            <option value="" selected>Keep current status</option>
+            <option value="todo">todo</option>
+            <option value="in-progress">in-progress</option>
+            <option value="done">done</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Update Task</button>
+          <button type="button" class="cancel-btn" data-cancel>Cancel</button>
+        </div>
+      </form>
+
+      <form id="delete-form" class="task-form hidden">
+        <h2>Delete Task</h2>
+        <label>
+          Task id
+          <input type="number" name="id" min="1" step="1" placeholder="e.g. 1" required />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn danger-btn">Delete Task</button>
+          <button type="button" class="cancel-btn" data-cancel>Cancel</button>
+        </div>
+      </form>
+    </main>
+
+    <nav id="bottom-nav" class="hidden" aria-label="Task actions">
+      <button type="button" data-target="list">View Tasks</button>
+      <button type="button" data-target="add-form">Add Task</button>
+      <button type="button" data-target="update-form">Update Task</button>
+      <button type="button" data-target="delete-form">Delete Task</button>
+    </nav>
+    <script src="app.js"></script>
+  </body>
+</html>
